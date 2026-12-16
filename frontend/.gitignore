@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.vscode
+.tanstack
+.vite
+.vitest
+.github
+.env*
+!.env.example

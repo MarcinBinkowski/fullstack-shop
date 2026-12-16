@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice {{ order.order_number }}</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: sans-serif; font-size: 11pt; color: #222; }
+    h1 { margin: 0 0 4mm; }
+    table { width: 100%; border-collapse: collapse; margin: 8mm 0; }
+    th, td { border-bottom: 1px solid #ddd; padding: 2mm; text-align: left; }
+    th { background: #f4f4f4; }
+    .number { text-align: right; }
+    .total { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Invoice</h1>
+  <p>
+    Order {{ order.order_number }}<br>
+    Date {{ order.created_at.strftime("%Y-%m-%d") }}
+  </p>
+  <p>
+    {{ user.first_name }} {{ user.last_name }}<br>
+    {{ user.email }}<br>
+    {{ shipping_address.address }}<br>
+    {{ shipping_address.postal_code }} {{ shipping_address.city }}<br>
+    {{ shipping_address.country }}
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>SKU</th>
+        <th class="number">Quantity</th>
+        <th class="number">Price</th>
+        <th class="number">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in order_items %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.product.sku }}</td>
+        <td class="number">{{ item.quantity }}</td>
+        <td class="number">${{ item.unit_price }}</td>
+        <td class="number">${{ item.total_price }}</td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td colspan="4" class="number">Subtotal</td>
+        <td class="number">${{ order.subtotal }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="number">Shipping ({{ shipping_method.name }})</td>
+        <td class="number">${{ order.shipping_cost }}</td>
+      </tr>
+      {% if order.coupon_discount > 0 %}
+      <tr>
+        <td colspan="4" class="number">Discount</td>
+        <td class="number">-${{ order.coupon_discount }}</td>
+      </tr>
+      {% endif %}
+      <tr class="total">
+        <td colspan="4" class="number">Total ({{ order.currency }})</td>
+        <td class="number">${{ order.total }}</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

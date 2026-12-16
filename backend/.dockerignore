@@ -1,0 +1,9 @@
+*
+!docker
+!pyproject.toml
+!src
+!tests
+!uv.lock
+**/__pycache__
+**/.DS_Store
+src/staticfiles
